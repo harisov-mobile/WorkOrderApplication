@@ -11,6 +11,7 @@ import androidx.fragment.app.FragmentResultListener
 import androidx.fragment.app.viewModels
 import by.kirich1409.viewbindingdelegate.viewBinding
 import dagger.hilt.android.AndroidEntryPoint
+import ru.internetcloud.workorderapplication.common.BuildConfig
 import ru.internetcloud.workorderapplication.common.buildconfig.BuildConfigFieldsProvider
 import ru.internetcloud.workorderapplication.common.presentation.dialog.MessageDialogFragment
 import ru.internetcloud.workorderapplication.common.presentation.dialog.QuestionDialogFragment
@@ -71,7 +72,12 @@ class LoginFragment : Fragment(R.layout.fragment_login), FragmentResultListener 
     }
 
     private fun setupUi() {
-        binding.versionTextView.text = getString(R.string.version, buildConfigFieldsProvider.get().versionName)
+        // binding.versionTextView.text = getString(R.string.version, buildConfigFieldsProvider.get().versionName)
+        var versionText = getString(R.string.version, buildConfigFieldsProvider.get().versionName)
+        if (BuildConfig.DEBUG) {
+            versionText += " Отладка, копия базы " + BuildConfig.PUB_NAME_ADD_ON
+        }
+        binding.versionTextView.text = versionText
     }
 
     private fun onEnterButtonPressed(): Boolean {
